@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Livet i Buskakull</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #f4f1ec;
+      color: #222;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      margin: 30px 0;
+      background: #222;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      border: none;
+    }
+
+    .play-btn:hover {
+      background: #444;
+    }
+
+    .story p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 14px;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    footer a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* HIDE PLAYER */
+    #sc-player {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+```
+<h1>Livet i Buskakull</h1>
+
+<!-- PLAY BUTTON -->
+<button class="play-btn" onclick="playAudio()">
+  🎧 Lyssna på berättelsen
+</button>
+
+<!-- HIDDEN SOUND CLOUD PLAYER -->
+<iframe id="sc-player"
+  width="100%" height="166"
+  scrolling="no" frameborder="no"
+  src="https://w.soundcloud.com/player/?url=https://soundcloud.com/muhammad-usman-450686858/buskakull">
+</iframe>
+
+<!-- STORY -->
+<div class="story">
+
+  <p>Buskakull var en plats där livet följde en tydlig rytm, styrd av arbete, årstider och vardagens behov. Här levde människor i nära kontakt med både naturen och varandra.</p>
+
+  <p>Mycket av det som behövdes för att leva producerades på plats. Vardagen var arbetsintensiv och krävde att alla i hushållet deltog.</p>
+
+  <p>Maten lagades från grunden och bakning var en viktig del av vardagen. Bröd bakades i större mängder och skulle räcka länge, vilket krävde planering.</p>
+
+  <p>Djuren spelade en central roll. Kor, höns och ibland grisar bidrog till försörjningen och behövde daglig omsorg, oavsett väder eller årstid.</p>
+
+  <p>Arbetet tog aldrig riktigt slut. Djuren skulle matas och tas om hand, samtidigt som hushållets övriga sysslor behövde skötas.</p>
+
+  <p>Resurserna var begränsade, vilket gjorde att allt togs tillvara. Ingenting fick gå till spillo och det som fanns användes på bästa möjliga sätt.</p>
+
+  <p>Barnen växte upp mitt i denna vardag och deltog tidigt i arbetet. De lärde sig genom att hjälpa till och observera de vuxna.</p>
+
+  <p>Samtidigt fanns det utrymme för lek, även om den ofta skedde i samband med vardagens arbete.</p>
+
+  <p>Naturen var alltid närvarande och fungerade både som arbetsplats och som en plats för frihet. Skogen, markerna och vattnet gav möjligheter till både arbete och upptäckande.</p>
+
+  <p>Livet i Buskakull krävde disciplin, ansvar och hårt arbete, men gav också en trygghet i rutinerna och gemenskapen.</p>
+
+  <p>Relationerna mellan människor var viktiga. Man hjälptes åt och var beroende av varandra för att klara vardagen.</p>
+
+  <p>Med tiden förändrades livet i Buskakull, men berättelserna lever kvar och ger en bild av en tid där arbete, hem och natur var tätt sammanflätade.</p>
+
+  <p>Det var ett liv där allt hängde samman – där arbete och vardag inte gick att skilja åt, utan tillsammans formade människors liv.</p>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Denna berättelse är baserad på material från Hemmesjö hembygdsförening.<br><br>
+
+  Vill du läsa mer om Åryd och ta del av fler historier,
+  finns böcker att köpa via deras webbplats:<br>
+
+  <a href="https://www.hembygd.se/hemmesjo" target="_blank">
+    Besök webbplats
+  </a>
+</footer>
+```
+
+  </div>
+
+  <!-- SOUNDCLOUD API -->
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <!-- SCRIPT -->
+
+  <script>
+    var iframe = document.getElementById('sc-player');
+    var widget = SC.Widget(iframe);
+
+    var isPlaying = false;
+    var isReady = false;
+
+    widget.bind(SC.Widget.Events.READY, function() {
+      isReady = true;
+    });
+
+    function playAudio() {
+      if (!isReady) return;
+
+      var btn = document.querySelector('.play-btn');
+
+      if (isPlaying) {
+        widget.pause();
+        isPlaying = false;
+        btn.innerText = "🎧 Lyssna på berättelsen";
+      } else {
+        widget.play();
+        isPlaying = true;
+        btn.innerText = "⏸ Pausa berättelsen";
+      }
+    }
+  </script>
+
+</body>
+</html>
